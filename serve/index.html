@@ -1,1 +1,2003 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>茗暉機械｜主軸組件 3D 零件檢視</title>
+  <meta name="description" content="水冷式金屬平面砂帶研磨機操作手冊 — 主軸組件 3D 零件爆炸分解圖與規格互動檢視網頁。" />
+  <meta property="og:title" content="茗暉機械｜主軸組件 3D 零件檢視" />
+  <meta property="og:description" content="水冷式金屬平面砂帶研磨機操作手冊 — 主軸組件 3D 零件爆炸分解圖與規格互動檢視網頁。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-canvas: #f5f5f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --bg-hover: #f7f7f9;
+      --border-hairline: #e5e5e7;
+      --border-row: #f0f0f2;
+      --ink-primary: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --ink-tertiary: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-tint: rgba(0, 113, 227, 0.08);
+      --accent-tint-strong: rgba(0, 113, 227, 0.13);
+      --accent-ring: rgba(0, 113, 227, 0.24);
+      --shadow-pill: 0 8px 24px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    tr:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ── Header ── */
+    .app-header {
+      flex-shrink: 0;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-group h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-sep {
+      color: #c7c7cc;
+      font-size: 13px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-capsule {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.16s var(--ease-out),
+                  color 0.16s var(--ease-out),
+                  border-color 0.16s var(--ease-out),
+                  transform 0.12s var(--ease-out),
+                  opacity 0.16s var(--ease-out);
+    }
+
+    .btn-capsule:active {
+      transform: scale(0.97);
+    }
+
+    .btn-capsule svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-toggle {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border-color: transparent;
+    }
+
+    .btn-toggle:hover {
+      background: #ebebef;
+    }
+
+    .btn-toggle[aria-pressed="true"] {
+      background: var(--accent-tint-strong);
+      color: var(--accent);
+      border-color: rgba(0, 113, 227, 0.28);
+    }
+
+    .btn-toggle[aria-pressed="true"]:hover {
+      background: rgba(0, 113, 227, 0.17);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* ── Main Split Workspace (Desktop 58% / 42%) ── */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+      min-height: 0;
+    }
+
+    /* ── Left 3D Viewer Pane ── */
+    #viewer-pane {
+      position: relative;
+      background: var(--bg-canvas);
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #viewport {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+
+    #viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    #viewport.is-hovering {
+      cursor: pointer;
+    }
+
+    /* Subtle drag-over frame when dragging local files over viewer */
+    #viewer-pane.drag-active::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed var(--accent);
+      border-radius: 20px;
+      background: rgba(0, 113, 227, 0.04);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* ── Loading Overlay ── */
+    .viewer-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--bg-canvas);
+      z-index: 12;
+      transition: opacity 0.22s var(--ease-out);
+    }
+
+    .viewer-loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #dcdce0;
+      border-top-color: var(--accent);
+      animation: spin 0.75s linear infinite;
+    }
+
+    .viewer-loading span {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── Local File Fallback Overlay (Hidden unless default load fails) ── */
+    .fallback-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 14;
+    }
+
+    .fallback-overlay.visible {
+      display: flex;
+    }
+
+    .fallback-card {
+      width: 100%;
+      max-width: 368px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+    }
+
+    #viewer-pane.drag-active .fallback-card {
+      border-color: var(--accent);
+      background: #f9fcff;
+    }
+
+    .fallback-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fallback-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .fallback-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .fallback-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .fallback-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    .fallback-error {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #d70015;
+      display: none;
+    }
+
+    .fallback-error.visible {
+      display: block;
+    }
+
+    /* ── Bottom Floating Part Capsule ── */
+    .part-pill-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      max-width: calc(100% - 28px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px 6px 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      box-shadow: var(--shadow-pill);
+      z-index: 10;
+      transition: border-color 0.18s var(--ease-out), padding 0.18s var(--ease-out);
+    }
+
+    .part-pill-bar:not(.active) {
+      padding: 9px 20px;
+      pointer-events: none;
+    }
+
+    .part-pill-bar.active {
+      border-color: rgba(0, 113, 227, 0.28);
+    }
+
+    .part-pill-label {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .part-pill-bar.active .part-pill-label {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .pill-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-hairline);
+      flex-shrink: 0;
+      margin: 0 2px;
+      display: none;
+    }
+
+    .part-pill-bar.active .pill-divider {
+      display: block;
+    }
+
+    .pill-actions {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .part-pill-bar.active .pill-actions {
+      display: inline-flex;
+    }
+
+    .pill-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s var(--ease-out),
+                  color 0.14s var(--ease-out),
+                  transform 0.12s var(--ease-out);
+    }
+
+    .pill-action-btn:hover {
+      background: #e9e9ee;
+    }
+
+    .pill-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .pill-action-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .pill-action-btn.copied {
+      background: var(--accent-tint-strong);
+      color: var(--accent);
+    }
+
+    /* ── Right Parts Table Pane ── */
+    .table-pane {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .table-toolbar {
+      flex-shrink: 0;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-row);
+    }
+
+    .search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-tertiary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 34px 0 36px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      transition: background-color 0.16s var(--ease-out),
+                  border-color 0.16s var(--ease-out),
+                  box-shadow 0.16s var(--ease-out);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-tertiary);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink-tertiary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.14s, color 0.14s;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: #e5e5ea;
+      color: var(--ink-primary);
+    }
+
+    .search-clear svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .table-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      min-height: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      table-layout: fixed;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      z-index: 2;
+      user-select: none;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-row);
+      color: var(--ink-primary);
+      vertical-align: middle;
+    }
+
+    tbody tr.part-row {
+      cursor: pointer;
+      transition: background-color 0.12s var(--ease-out);
+    }
+
+    tbody tr.part-row:hover {
+      background: var(--bg-hover);
+    }
+
+    tbody tr.part-row.active {
+      background: var(--accent-tint);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    tbody tr.part-row.active td.col-name {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .col-id {
+      width: 58px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th.col-id,
+    thead th.col-qty {
+      text-align: center;
+    }
+
+    .col-name {
+      width: 44%;
+    }
+
+    .name-cell-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .name-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s, background-color 0.14s, color 0.14s;
+    }
+
+    tbody tr.part-row.active .row-copy-btn,
+    tbody tr.part-row:hover .row-copy-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .row-copy-btn:hover {
+      background: rgba(0, 113, 227, 0.12);
+      color: var(--accent);
+    }
+
+    .row-copy-btn.copied {
+      color: var(--accent);
+      background: rgba(0, 113, 227, 0.12);
+    }
+
+    .row-copy-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .col-spec {
+      width: 30%;
+      color: #3a3a3c;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .col-qty {
+      width: 62px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-row td {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      border-bottom: none;
+    }
+
+    .empty-clear-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s;
+    }
+
+    .empty-clear-btn:hover {
+      background: var(--accent-tint-strong);
+    }
+
+    /* ── Mobile Responsive (Top 3D / Bottom Table) ── */
+    @media (max-width: 768px) {
+      .app-header {
+        height: 48px;
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .brand-group h1 {
+        font-size: 15px;
+      }
+
+      .brand-sep,
+      .brand-subtitle {
+        display: none;
+      }
+
+      .btn-capsule {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 12.5px;
+        gap: 4px;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 46% 54%;
+      }
+
+      .table-pane {
+        border-left: none;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .part-pill-bar {
+        bottom: 12px;
+        max-width: calc(100% - 20px);
+        padding: 5px 6px 5px 14px;
+      }
+
+      .part-pill-bar:not(.active) {
+        padding: 7px 16px;
+      }
+
+      .part-pill-label {
+        font-size: 13px;
+      }
+
+      .pill-action-btn {
+        height: 28px;
+        padding: 0 9px;
+        font-size: 12px;
+      }
+
+      .table-toolbar {
+        padding: 10px 12px;
+      }
+
+      .search-input {
+        height: 36px;
+        font-size: 14px; /* prevents iOS zoom on focus */
+      }
+
+      table {
+        font-size: 13px;
+      }
+
+      thead th {
+        padding: 10px 8px;
+      }
+
+      tbody td {
+        padding: 12px 8px;
+      }
+
+      .col-id {
+        width: 44px;
+      }
+
+      .col-qty {
+        width: 48px;
+      }
+
+      .col-name {
+        width: 46%;
+      }
+
+      .col-spec {
+        width: auto;
+      }
+
+      tbody tr.part-row:hover .row-copy-btn {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      tbody tr.part-row.active .row-copy-btn {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .fallback-card {
+        padding: 20px 18px;
+        border-radius: 16px;
+      }
+
+      .fallback-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 10px;
+      }
+
+      .fallback-desc {
+        margin-bottom: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-group">
+      <h1 id="module-title">主軸組件</h1>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-subtitle" id="machine-subtitle">茗暉機械 水冷式金屬平面砂帶研磨機</span>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn-capsule btn-toggle" id="fade-btn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 12 12 17 22 12"></polyline>
+          <polyline points="2 17 12 22 22 17"></polyline>
+        </svg>
+        <span>淡化其他</span>
+      </button>
+
+      <button type="button" class="btn-capsule btn-primary" id="reset-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span>重設視角</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="viewer-pane" aria-label="3D 零件檢視區">
+      <div id="viewport"></div>
+
+      <div class="viewer-loading" id="loading-overlay" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>載入模型中…</span>
+      </div>
+
+      <div class="fallback-overlay" id="fallback-overlay">
+        <div class="fallback-card">
+          <div class="fallback-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.29 7 12 12 20.71 7"></polyline>
+              <line x1="12" y1="22" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <p class="fallback-title">選取或拖曳本機 3D 檔案預覽</p>
+          <p class="fallback-desc">未偵測到預設模型檔，可從本機選取或直接拖曳 .glb / .gltf 檔案至此處檢視。</p>
+          <button type="button" class="btn-capsule btn-primary" id="select-file-btn">選擇 .glb / .gltf 檔案</button>
+          <input type="file" id="file-input" accept=".glb,.gltf,.bin,image/*" multiple hidden />
+          <p class="fallback-hint">若 .gltf 含外部 .bin 檔，可一次選取或拖曳全部檔案</p>
+          <p class="fallback-error" id="fallback-error"></p>
+        </div>
+      </div>
+
+      <div class="part-pill-bar" id="part-pill-bar" role="status" aria-live="polite">
+        <span class="part-pill-label" id="part-pill-label">點選零件查看名稱</span>
+        <span class="pill-divider" aria-hidden="true"></span>
+        <div class="pill-actions">
+          <button type="button" class="pill-action-btn" id="focus-btn" title="拉近鏡頭對準此零件">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="7"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+            </svg>
+            <span>聚焦</span>
+          </button>
+
+          <button type="button" class="pill-action-btn" id="copy-btn" title="複製零件資訊以供叫料">
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-btn-text">複製</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-pane" aria-label="零件規格表">
+      <div class="table-toolbar">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜尋編號、名稱或規格"
+            autocomplete="off"
+            aria-label="搜尋編號、名稱或規格"
+          />
+          <button type="button" class="search-clear" id="search-clear" aria-label="清除搜尋">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-scroll" id="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id">編號</th>
+              <th class="col-name">名稱</th>
+              <th class="col-spec">規格</th>
+              <th class="col-qty">數量</th>
+            </tr>
+          </thead>
+          <tbody id="parts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 模組與資料設定區（未來替換其他機台或組件時，只需修改 CONFIG 與 PARTS）
+    // =========================================================================
+    const CONFIG = {
+      company: '茗暉機械',
+      machineName: '水冷式金屬平面砂帶研磨機',
+      moduleTitle: '主軸組件',
+      pageTitle: '茗暉機械｜主軸組件 3D 零件檢視',
+      modelUrl: './spindle_test.gltf', // 支援 .gltf 與 .glb
+      modelRotationX: Math.PI / 2,     // 轉正座標軸，確保主軸維持水平姿態
+      idlePrompt: '點選零件查看名稱',
+      accentHex: 0x0071e3,
+    };
+
+    // 零件清單（保留與 FreeCAD 匯出 .gltf 對應的 nodes 節點名稱）
+    const PARTS = [
+      { id: 1,  name: '12吋螺帽',            spec: '',             qty: 2, nodes: ['12吋螺帽', '12吋螺帽001'] },
+      { id: 2,  name: '208027-主軸K.S.前蓋', spec: '',             qty: 1, nodes: ['208027-主軸KS前蓋'] },
+      { id: 3,  name: '208027-主軸K.S.後蓋', spec: '',             qty: 1, nodes: ['208027-主軸KS後蓋'] },
+      { id: 4,  name: '主軸',                spec: '',             qty: 1, nodes: ['主軸'] },
+      { id: 5,  name: '主軸K.S.',            spec: '',             qty: 1, nodes: ['主軸KS'] },
+      { id: 6,  name: '主軸皮帶輪',          spec: '',             qty: 1, nodes: ['主軸皮帶輪'] },
+      { id: 7,  name: '膠輪前華司',          spec: '',             qty: 1, nodes: ['膠輪前華司'] },
+      { id: 8,  name: '油封',                spec: '42-52-8',      qty: 1, nodes: ['42-52-8_油封'] },
+      { id: 9,  name: '軸承',                spec: '6305',         qty: 1, nodes: ['6305軸承'] },
+      { id: 10, name: '主軸膠輪',            spec: '',             qty: 1, nodes: ['主軸膠輪'] },
+      { id: 11, name: '連座軸承',            spec: 'UCFC-205',     qty: 1, nodes: ['UCFC-205軸承002'] },
+      { id: 12, name: '連座軸承板',          spec: '',             qty: 1, nodes: ['連座軸承板'] },
+      { id: 13, name: '錐度套筒',            spec: '',             qty: 1, nodes: ['錐度套筒'] },
+      { id: 14, name: '錐度套筒太陽片',      spec: '',             qty: 1, nodes: ['錐度套筒太陽片'] },
+      { id: 15, name: '錐度套筒螺帽',        spec: '',             qty: 1, nodes: ['錐度套筒螺帽'] },
+      { id: 16, name: '軸承',                spec: '6206',         qty: 2, nodes: ['6206軸承', '6206軸承001'] },
+      { id: 17, name: '鎖緊螺帽',            spec: 'AN5-M25-1.5P', qty: 1, nodes: ['AN5-M25-15P'] },
+    ];
+
+    // =========================================================================
+    // DOM 參照與標題初始化
+    // =========================================================================
+    document.title = CONFIG.pageTitle;
+    document.getElementById('module-title').textContent = CONFIG.moduleTitle;
+    document.getElementById('machine-subtitle').textContent = `${CONFIG.company} ${CONFIG.machineName}`;
+
+    const viewerPane = document.getElementById('viewer-pane');
+    const container = document.getElementById('viewport');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const fallbackOverlay = document.getElementById('fallback-overlay');
+    const fallbackError = document.getElementById('fallback-error');
+    const selectFileBtn = document.getElementById('select-file-btn');
+    const fileInput = document.getElementById('file-input');
+
+    const pillBar = document.getElementById('part-pill-bar');
+    const pillLabel = document.getElementById('part-pill-label');
+    const focusBtn = document.getElementById('focus-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+
+    const fadeBtn = document.getElementById('fade-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const searchInput = document.getElementById('search-input');
+    const searchClearBtn = document.getElementById('search-clear');
+    const tbody = document.getElementById('parts-tbody');
+
+    // =========================================================================
+    // 共用工具與狀態
+    // =========================================================================
+    const partById = new Map(PARTS.map((p) => [p.id, p]));
+    const nodeNameToPart = new Map();
+    for (const part of PARTS) {
+      for (const nodeName of part.nodes) {
+        nodeNameToPart.set(nodeName, part);
+      }
+    }
+
+    const rowMap = new Map();
+    const partMeshes = new Map(PARTS.map((p) => [p.id, []]));
+    const meshToPart = new Map();
+    const originalMaterials = new Map();
+    const selectedMatCache = new Map();
+    const hoverMatCache = new Map();
+    let allModelMeshes = [];
+    let interactiveMeshes = [];
+
+    let loadedRoot = null;
+    let modelLoaded = false;
+    let modelMaxDim = 1;
+    let selectedPartId = null;
+    let hoveredPartId = null;
+    let fadeOthersEnabled = false;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function formatDisplayName(part) {
+      return part.spec ? `${part.name}（${part.spec}）` : part.name;
+    }
+
+    function formatCopyText(part) {
+      return part.spec
+        ? `#${part.id} ${part.name} (${part.spec}) ×${part.qty}`
+        : `#${part.id} ${part.name} ×${part.qty}`;
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // 降級使用 textarea 複製
+        }
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      textarea.style.pointerEvents = 'none';
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    const ICON_COPY_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+      '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+      '</svg>';
+
+    const ICON_CHECK_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="20 6 9 17 4 12"></polyline>' +
+      '</svg>';
+
+    function flashCopyButton(btn, labelEl) {
+      btn.classList.add('copied');
+      if (labelEl) {
+        labelEl.textContent = '已複製';
+      } else {
+        btn.innerHTML = ICON_CHECK_SVG;
+      }
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = window.setTimeout(() => {
+        btn.classList.remove('copied');
+        if (labelEl) {
+          labelEl.textContent = '複製';
+        } else {
+          btn.innerHTML = ICON_COPY_SVG;
+        }
+      }, 1500);
+    }
+
+    // =========================================================================
+    // 建立右側零件表格與搜尋篩選
+    // =========================================================================
+    const emptyRow = document.createElement('tr');
+    emptyRow.className = 'empty-row';
+    emptyRow.hidden = true;
+    const emptyTd = document.createElement('td');
+    emptyTd.colSpan = 4;
+    const emptyText = document.createElement('div');
+    emptyText.textContent = '找不到符合條件的零件';
+    const emptyClearBtn = document.createElement('button');
+    emptyClearBtn.type = 'button';
+    emptyClearBtn.className = 'empty-clear-btn';
+    emptyClearBtn.textContent = '清除搜尋';
+    emptyClearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applySearchFilter();
+      searchInput.focus();
+    });
+    emptyTd.append(emptyText, emptyClearBtn);
+    emptyRow.appendChild(emptyTd);
+
+    for (const part of PARTS) {
+      const tr = document.createElement('tr');
+      tr.className = 'part-row';
+      tr.dataset.partId = String(part.id);
+      tr.tabIndex = 0;
+
+      const tdId = document.createElement('td');
+      tdId.className = 'col-id';
+      tdId.textContent = String(part.id);
+
+      const tdName = document.createElement('td');
+      tdName.className = 'col-name';
+
+      const nameInner = document.createElement('div');
+      nameInner.className = 'name-cell-inner';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'name-text';
+      nameSpan.textContent = part.name;
+      nameSpan.title = part.name;
+
+      const rowCopyBtn = document.createElement('button');
+      rowCopyBtn.type = 'button';
+      rowCopyBtn.className = 'row-copy-btn';
+      rowCopyBtn.title = `複製 ${formatCopyText(part)}`;
+      rowCopyBtn.setAttribute('aria-label', `複製 ${part.name} 資訊`);
+      rowCopyBtn.innerHTML = ICON_COPY_SVG;
+      rowCopyBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const ok = await copyToClipboard(formatCopyText(part));
+        if (ok) flashCopyButton(rowCopyBtn, null);
+      });
+
+      nameInner.append(nameSpan, rowCopyBtn);
+      tdName.appendChild(nameInner);
+
+      const tdSpec = document.createElement('td');
+      tdSpec.className = 'col-spec';
+      tdSpec.textContent = part.spec;
+      if (part.spec) tdSpec.title = part.spec;
+
+      const tdQty = document.createElement('td');
+      tdQty.className = 'col-qty';
+      tdQty.textContent = String(part.qty);
+
+      tr.append(tdId, tdName, tdSpec, tdQty);
+
+      tr.addEventListener('click', (e) => {
+        if (e.detail >= 2) {
+          selectPart(part, false);
+          focusOnPart(part);
+          return;
+        }
+        if (selectedPartId === part.id) {
+          clearSelection();
+        } else {
+          selectPart(part, false);
+        }
+      });
+
+      tr.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (selectedPartId === part.id) {
+            clearSelection();
+          } else {
+            selectPart(part, false);
+          }
+        }
+      });
+
+      tbody.appendChild(tr);
+      rowMap.set(part.id, tr);
+    }
+    tbody.appendChild(emptyRow);
+
+    function applySearchFilter() {
+      const raw = searchInput.value.trim();
+      const query = raw.toLowerCase().replace(/^#/, '');
+      searchClearBtn.classList.toggle('visible', raw.length > 0);
+
+      let visibleCount = 0;
+      for (const part of PARTS) {
+        const tr = rowMap.get(part.id);
+        const match =
+          !query ||
+          String(part.id).includes(query) ||
+          part.name.toLowerCase().includes(query) ||
+          part.spec.toLowerCase().includes(query);
+        tr.hidden = !match;
+        if (match) visibleCount += 1;
+      }
+      emptyRow.hidden = visibleCount > 0;
+    }
+
+    searchInput.addEventListener('input', applySearchFilter);
+    searchClearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applySearchFilter();
+      searchInput.focus();
+    });
+
+    // =========================================================================
+    // Three.js 場景、燈光與渲染器設定
+    // =========================================================================
+    const isSoftwareGl = (() => {
+      try {
+        const probe = document.createElement('canvas');
+        const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+        if (!gl) return true;
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+        const gpu = String(gl.getParameter(param) || '');
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return false;
+      }
+    })();
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf5f5f7);
+
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.001, 1000);
+    const renderer = new THREE.WebGLRenderer({
+      antialias: !isSoftwareGl,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    container.appendChild(renderer.domElement);
+
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+    });
+    renderer.domElement.addEventListener('webglcontextrestored', () => {
+      requestRender();
+    });
+
+    // RoomEnvironment 柔和棚拍反射，讓金屬軸承與主軸有自然高光
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.9;
+    pmrem.dispose();
+
+    // 三點棚拍光＋半球補光：確保深色膠輪不死黑、金屬層次俐落分明
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d8df, 0.85);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffcf7, 1.35);
+    keyLight.position.set(5, 7, 6);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xf0f5ff, 0.72);
+    fillLight.position.set(-6, 2.5, 4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.85);
+    rimLight.position.set(-3, 5, -6);
+    scene.add(rimLight);
+
+    // 淡化其他模式專用半透明材質
+    const ghostMaterial = new THREE.MeshStandardMaterial({
+      color: 0xd6d6dc,
+      roughness: 0.78,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+
+    const ghostHoverMaterial = new THREE.MeshStandardMaterial({
+      color: 0xa8ccf0,
+      roughness: 0.62,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = !isSoftwareGl;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.85;
+    controls.zoomSpeed = 1.0;
+    controls.panSpeed = 0.85;
+    controls.screenSpacePanning = true;
+
+    // =========================================================================
+    // 相機取景與平滑動畫（按需渲染，零每幀 GC）
+    // =========================================================================
+    const defaultCamPos = new THREE.Vector3(1, 0.5, 1);
+    const defaultTarget = new THREE.Vector3();
+
+    const camAnim = {
+      active: false,
+      toPos: new THREE.Vector3(),
+      toTarget: new THREE.Vector3(),
+      lastTime: 0,
+    };
+
+    const _box = new THREE.Box3();
+    const _size = new THREE.Vector3();
+    const _center = new THREE.Vector3();
+    const _dir = new THREE.Vector3();
+    const _right = new THREE.Vector3();
+    const _up = new THREE.Vector3();
+    const _worldUp = new THREE.Vector3(0, 1, 0);
+    const _prevCamPos = new THREE.Vector3();
+    const _prevTarget = new THREE.Vector3();
+
+    function cancelCameraTransition() {
+      camAnim.active = false;
+    }
+
+    controls.addEventListener('start', cancelCameraTransition);
+    controls.addEventListener('change', () => requestRender());
+
+    function startCameraTransition(targetPos, targetLookAt, instant = false) {
+      if (instant || prefersReducedMotion) {
+        cancelCameraTransition();
+        camera.position.copy(targetPos);
+        controls.target.copy(targetLookAt);
+        controls.update();
+        requestRender();
+        return;
+      }
+      camAnim.toPos.copy(targetPos);
+      camAnim.toTarget.copy(targetLookAt);
+      camAnim.lastTime = performance.now();
+      camAnim.active = true;
+      requestRender();
+    }
+
+    function computeCameraDistanceForBox(size, dir, paddingFactor) {
+      _right.crossVectors(_worldUp, dir);
+      if (_right.lengthSq() < 1e-6) {
+        _right.set(1, 0, 0);
+      } else {
+        _right.normalize();
+      }
+      _up.crossVectors(dir, _right).normalize();
+
+      const projW = Math.abs(_right.x) * size.x + Math.abs(_right.y) * size.y + Math.abs(_right.z) * size.z;
+      const projH = Math.abs(_up.x) * size.x + Math.abs(_up.y) * size.y + Math.abs(_up.z) * size.z;
+      const projD = Math.abs(dir.x) * size.x + Math.abs(dir.y) * size.y + Math.abs(dir.z) * size.z;
+
+      const vfov = THREE.MathUtils.degToRad(camera.fov);
+      const hfov = 2 * Math.atan(Math.tan(vfov / 2) * Math.max(camera.aspect, 0.25));
+      return (
+        Math.max((projH / 2) / Math.tan(vfov / 2), (projW / 2) / Math.tan(hfov / 2)) * paddingFactor +
+        projD / 2
+      );
+    }
+
+    function frameModel(root, instant = true) {
+      resize();
+      _box.setFromObject(root);
+      if (_box.isEmpty()) return;
+
+      _box.getSize(_size);
+      _box.getCenter(_center);
+      modelMaxDim = Math.max(_size.x, _size.y, _size.z) || 1;
+
+      _dir.set(1, 0.38, 0.55).normalize();
+      const dist = computeCameraDistanceForBox(_size, _dir, 1.25);
+
+      defaultTarget.copy(_center);
+      defaultCamPos.copy(_center).addScaledVector(_dir, dist);
+
+      camera.near = Math.max(modelMaxDim * 0.002, 0.0005);
+      camera.far = modelMaxDim * 120;
+      camera.updateProjectionMatrix();
+
+      controls.minDistance = modelMaxDim * 0.08;
+      controls.maxDistance = modelMaxDim * 12;
+
+      startCameraTransition(defaultCamPos, defaultTarget, instant);
+    }
+
+    function resetView() {
+      if (!modelLoaded) return;
+      startCameraTransition(defaultCamPos, defaultTarget, false);
+    }
+
+    function focusOnPart(part) {
+      if (!modelLoaded || !part) return;
+      const targets = partMeshes.get(part.id);
+      if (!targets || targets.length === 0) return;
+
+      _box.makeEmpty();
+      for (const mesh of targets) {
+        _box.expandByObject(mesh);
+      }
+      if (_box.isEmpty()) return;
+
+      _box.getSize(_size);
+      _box.getCenter(_center);
+
+      // 沿用目前觀察方向拉近，減少視角突變造成的不適感
+      _dir.subVectors(camera.position, controls.target);
+      if (_dir.lengthSq() < 1e-6) {
+        _dir.set(1, 0.38, 0.55);
+      }
+      _dir.normalize();
+
+      let dist = computeCameraDistanceForBox(_size, _dir, 1.75);
+      dist = THREE.MathUtils.clamp(dist, modelMaxDim * 0.16, modelMaxDim * 2.6);
+
+      const destPos = _center.clone().addScaledVector(_dir, dist);
+      startCameraTransition(destPos, _center.clone(), false);
+    }
+
+    resetBtn.addEventListener('click', resetView);
+    focusBtn.addEventListener('click', () => {
+      if (selectedPartId !== null) {
+        focusOnPart(partById.get(selectedPartId));
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (selectedPartId === null) return;
+      const part = partById.get(selectedPartId);
+      if (!part) return;
+      const ok = await copyToClipboard(formatCopyText(part));
+      if (ok) flashCopyButton(copyBtn, copyBtnText);
+    });
+
+    fadeBtn.addEventListener('click', () => {
+      fadeOthersEnabled = !fadeOthersEnabled;
+      fadeBtn.setAttribute('aria-pressed', String(fadeOthersEnabled));
+      applyMaterialStates();
+    });
+
+    // =========================================================================
+    // 按需渲染排程（支援軟體 WebGL 節流與阻尼收斂）
+    // =========================================================================
+    let frameId = 0;
+    let renderBusy = false;
+    let renderDirty = false;
+
+    function afterSoftwareDraw(cb) {
+      const gl = renderer.getContext();
+      if (gl && typeof gl.fenceSync === 'function') {
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        const poll = () => {
+          const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (state === gl.UNSIGNALED) {
+            frameId = window.setTimeout(poll, 5);
+          } else {
+            if (sync) gl.deleteSync(sync);
+            frameId = window.setTimeout(cb, 50);
+          }
+        };
+        frameId = window.setTimeout(poll, 5);
+      } else {
+        frameId = window.setTimeout(cb, 50);
+      }
+    }
+
+    function requestRender() {
+      if (renderBusy) {
+        renderDirty = true;
+        return;
+      }
+      renderBusy = true;
+      frameId = requestAnimationFrame((now) => {
+        renderDirty = false;
+        let needMoreFrames = false;
+
+        if (camAnim.active) {
+          const dt = Math.min(Math.max((now - camAnim.lastTime) / 1000, 0.001), 0.05);
+          camAnim.lastTime = now;
+          const alpha = 1 - Math.exp(-8.5 * dt);
+
+          camera.position.lerp(camAnim.toPos, alpha);
+          controls.target.lerp(camAnim.toTarget, alpha);
+
+          const posDist = camera.position.distanceTo(camAnim.toPos);
+          const tgtDist = controls.target.distanceTo(camAnim.toTarget);
+          const eps = Math.max(modelMaxDim * 0.0008, 1e-4);
+
+          if (posDist < eps && tgtDist < eps) {
+            camera.position.copy(camAnim.toPos);
+            controls.target.copy(camAnim.toTarget);
+            camAnim.active = false;
+          } else {
+            needMoreFrames = true;
+          }
+        }
+
+        _prevCamPos.copy(camera.position);
+        _prevTarget.copy(controls.target);
+        controls.update();
+
+        if (
+          controls.enableDamping &&
+          (camera.position.distanceToSquared(_prevCamPos) > 1e-10 ||
+            controls.target.distanceToSquared(_prevTarget) > 1e-10)
+        ) {
+          needMoreFrames = true;
+        }
+
+        renderer.render(scene, camera);
+
+        const done = () => {
+          renderBusy = false;
+          if (renderDirty || needMoreFrames) {
+            requestRender();
+          }
+        };
+
+        if (isSoftwareGl) {
+          afterSoftwareDraw(done);
+        } else {
+          done();
+        }
+      });
+    }
+
+    function resize() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      requestRender();
+    }
+
+    new ResizeObserver(resize).observe(container);
+    resize();
+
+    // =========================================================================
+    // 材質狀態管理（原始 / 懸停預覽 / 選取高亮 / 淡化其他）
+    // =========================================================================
+    function createTintedMaterial(orig, intensity) {
+      const clone = orig.clone();
+      clone.side = THREE.DoubleSide;
+      if ('emissive' in clone && clone.emissive) {
+        clone.emissive.setHex(CONFIG.accentHex);
+        clone.emissiveIntensity = intensity;
+      } else if ('color' in clone && clone.color) {
+        clone.color.lerp(new THREE.Color(CONFIG.accentHex), Math.min(intensity * 1.4, 0.75));
+      }
+      return clone;
+    }
+
+    function getCachedMaterial(origMat, cache, intensity) {
+      const mapOne = (mat) => {
+        if (!mat) return mat;
+        let cached = cache.get(mat);
+        if (!cached) {
+          cached = createTintedMaterial(mat, intensity);
+          cache.set(mat, cached);
+        }
+        return cached;
+      };
+      return Array.isArray(origMat) ? origMat.map(mapOne) : mapOne(origMat);
+    }
+
+    function applyMaterialStates() {
+      if (!modelLoaded) return;
+      const shouldFadeOthers = fadeOthersEnabled && selectedPartId !== null;
+
+      for (const mesh of allModelMeshes) {
+        const part = meshToPart.get(mesh);
+        const origMat = originalMaterials.get(mesh);
+        const isSelected = part !== undefined && part.id === selectedPartId;
+        const isHovered = part !== undefined && part.id === hoveredPartId;
+
+        if (isSelected) {
+          mesh.material = getCachedMaterial(origMat, selectedMatCache, 0.45);
+          mesh.renderOrder = 2;
+        } else if (shouldFadeOthers) {
+          mesh.material = isHovered ? ghostHoverMaterial : ghostMaterial;
+          mesh.renderOrder = isHovered ? 1 : 0;
+        } else if (isHovered) {
+          mesh.material = getCachedMaterial(origMat, hoverMatCache, 0.16);
+          mesh.renderOrder = 1;
+        } else {
+          mesh.material = origMat;
+          mesh.renderOrder = 0;
+        }
+      }
+
+      requestRender();
+    }
+
+    function updatePillUI() {
+      if (selectedPartId === null) {
+        pillBar.classList.remove('active');
+        pillLabel.textContent = CONFIG.idlePrompt;
+        return;
+      }
+      const part = partById.get(selectedPartId);
+      if (!part) return;
+
+      pillBar.classList.add('active');
+      pillLabel.textContent = formatDisplayName(part);
+
+      const hasMeshes = modelLoaded && (partMeshes.get(part.id)?.length || 0) > 0;
+      focusBtn.disabled = !hasMeshes;
+
+      clearTimeout(copyBtn._copyTimer);
+      copyBtn.classList.remove('copied');
+      copyBtnText.textContent = '複製';
+    }
+
+    function clearSelection() {
+      if (selectedPartId !== null) {
+        rowMap.get(selectedPartId)?.classList.remove('active');
+      }
+      selectedPartId = null;
+      updatePillUI();
+      applyMaterialStates();
+    }
+
+    function selectPart(part, shouldScrollTable = true) {
+      if (selectedPartId !== null && selectedPartId !== part.id) {
+        rowMap.get(selectedPartId)?.classList.remove('active');
+      }
+      selectedPartId = part.id;
+
+      const row = rowMap.get(part.id);
+      if (row) {
+        // 若從 3D 點選到的零件被搜尋列隱藏，自動清除搜尋以確保表格同步顯示
+        if (shouldScrollTable && row.hidden) {
+          searchInput.value = '';
+          applySearchFilter();
+        }
+        row.classList.add('active');
+        if (shouldScrollTable) {
+          row.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+
+      updatePillUI();
+      applyMaterialStates();
+    }
+
+    function setHoveredPart(partId) {
+      if (hoveredPartId === partId) return;
+      hoveredPartId = partId;
+      container.classList.toggle('is-hovering', partId !== null);
+      applyMaterialStates();
+    }
+
+    // =========================================================================
+    // 模型載入、資源清理與本機檔案預覽防呆
+    // =========================================================================
+    function findPartForMesh(mesh) {
+      let cur = mesh;
+      while (cur && cur.parent) {
+        if (cur.name) {
+          const matched = nodeNameToPart.get(cur.name);
+          if (matched) return matched;
+        }
+        cur = cur.parent;
+      }
+      return null;
+    }
+
+    function disposeCurrentModel() {
+      cancelCameraTransition();
+      hoveredPartId = null;
+      container.classList.remove('is-hovering');
+
+      for (const mat of selectedMatCache.values()) mat.dispose();
+      for (const mat of hoverMatCache.values()) mat.dispose();
+      selectedMatCache.clear();
+      hoverMatCache.clear();
+
+      if (loadedRoot) {
+        scene.remove(loadedRoot);
+        loadedRoot.traverse((child) => {
+          if (!child.isMesh) return;
+          child.geometry?.dispose();
+          const orig = originalMaterials.get(child) || child.material;
+          const mats = Array.isArray(orig) ? orig : [orig];
+          for (const m of mats) {
+            if (!m) continue;
+            for (const key of Object.keys(m)) {
+              const val = m[key];
+              if (val && val.isTexture) val.dispose();
+            }
+            m.dispose();
+          }
+        });
+        loadedRoot = null;
+      }
+
+      allModelMeshes = [];
+      interactiveMeshes = [];
+      meshToPart.clear();
+      originalMaterials.clear();
+      for (const list of partMeshes.values()) list.length = 0;
+      modelLoaded = false;
+    }
+
+    function mountLoadedGltf(gltf) {
+      disposeCurrentModel();
+
+      loadedRoot = gltf.scene;
+      scene.add(loadedRoot);
+      loadedRoot.rotation.x = CONFIG.modelRotationX;
+      loadedRoot.updateMatrixWorld(true);
+
+      loadedRoot.traverse((child) => {
+        if (!child.isMesh) return;
+        if (child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            m.side = THREE.DoubleSide;
+          });
+        }
+        originalMaterials.set(child, child.material);
+        allModelMeshes.push(child);
+        interactiveMeshes.push(child);
+
+        const part = findPartForMesh(child);
+        if (part) {
+          meshToPart.set(child, part);
+          partMeshes.get(part.id).push(child);
+        }
+      });
+
+      modelLoaded = true;
+      loadingOverlay.classList.add('hidden');
+      fallbackOverlay.classList.remove('visible');
+      fallbackError.classList.remove('visible');
+
+      frameModel(loadedRoot, true);
+      updatePillUI();
+      applyMaterialStates();
+    }
+
+    // 載入預設模型（失敗時僅顯示本機拖曳預覽卡片，成功時完全隱藏）
+    new GLTFLoader().load(
+      CONFIG.modelUrl,
+      (gltf) => {
+        mountLoadedGltf(gltf);
+      },
+      undefined,
+      () => {
+        loadingOverlay.classList.add('hidden');
+        fallbackOverlay.classList.add('visible');
+        updatePillUI();
+      }
+    );
+
+    // 本機檔案載入（相容單檔 .glb、內嵌式 .gltf、以及 .gltf + .bin 多檔同時選取/拖曳）
+    let activeBlobUrls = [];
+
+    function revokeActiveBlobs() {
+      for (const url of activeBlobUrls) {
+        URL.revokeObjectURL(url);
+      }
+      activeBlobUrls = [];
+    }
+
+    function loadLocalFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      const mainFile = files.find((f) => /\.(glb|gltf)$/i.test(f.name));
+      if (!mainFile) {
+        fallbackError.textContent = '請選擇副檔名為 .glb 或 .gltf 的 3D 模型檔。';
+        fallbackError.classList.add('visible');
+        return;
+      }
+
+      fallbackError.classList.remove('visible');
+      loadingOverlay.classList.remove('hidden');
+
+      revokeActiveBlobs();
+      const blobMap = new Map();
+      for (const file of files) {
+        const url = URL.createObjectURL(file);
+        activeBlobUrls.push(url);
+        blobMap.set(file.name, url);
+        blobMap.set(file.name.toLowerCase(), url);
+      }
+
+      const mainUrl = blobMap.get(mainFile.name);
+      const manager = new THREE.LoadingManager();
+      manager.setURLModifier((url) => {
+        if (url === mainUrl || url.startsWith('blob:') || url.startsWith('data:')) {
+          return url;
+        }
+        const clean = decodeURIComponent(url.split('?')[0].split('#')[0]);
+        const baseName = clean.split('/').pop();
+        return blobMap.get(baseName) || blobMap.get(baseName?.toLowerCase()) || url;
+      });
+
+      new GLTFLoader(manager).load(
+        mainUrl,
+        (gltf) => {
+          mountLoadedGltf(gltf);
+          revokeActiveBlobs();
+        },
+        undefined,
+        () => {
+          revokeActiveBlobs();
+          loadingOverlay.classList.add('hidden');
+          fallbackOverlay.classList.add('visible');
+          fallbackError.textContent = '無法解析此檔案。若 .gltf 引用外部 .bin，請一併選取或拖曳。';
+          fallbackError.classList.add('visible');
+        }
+      );
+    }
+
+    selectFileBtn.addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      loadLocalFiles(e.target.files);
+    });
+
+    let dragCounter = 0;
+    viewerPane.addEventListener('dragenter', (e) => {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+      e.preventDefault();
+      dragCounter += 1;
+      viewerPane.classList.add('drag-active');
+    });
+
+    viewerPane.addEventListener('dragover', (e) => {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+    });
+
+    viewerPane.addEventListener('dragleave', (e) => {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+      e.preventDefault();
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) {
+        viewerPane.classList.remove('drag-active');
+      }
+    });
+
+    viewerPane.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragCounter = 0;
+      viewerPane.classList.remove('drag-active');
+      if (e.dataTransfer?.files?.length) {
+        loadLocalFiles(e.dataTransfer.files);
+      }
+    });
+
+    // =========================================================================
+    // 3D 點選、雙擊聚焦與桌機 Hover 預覽
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+    let isPointerDown = false;
+    let lastHoverCheck = 0;
+    let lastTap = { partId: null, time: 0, x: 0, y: 0 };
+
+    function pickPartAtEvent(e) {
+      if (!modelLoaded || interactiveMeshes.length === 0) return null;
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      if (hits.length === 0) return null;
+      return meshToPart.get(hits[0].object) || null;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isPointerDown = true;
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      container.classList.add('is-dragging');
+    });
+
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || isPointerDown || !modelLoaded) return;
+      const now = performance.now();
+      if (now - lastHoverCheck < 35) return;
+      lastHoverCheck = now;
+
+      const part = pickPartAtEvent(e);
+      setHoveredPart(part ? part.id : null);
+    });
+
+    renderer.domElement.addEventListener('pointerleave', () => {
+      isPointerDown = false;
+      container.classList.remove('is-dragging');
+      setHoveredPart(null);
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isPointerDown = false;
+      container.classList.remove('is-dragging');
+
+      const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (moved > 6) return;
+
+      const part = pickPartAtEvent(e);
+      if (part) {
+        const now = performance.now();
+        const isDoubleTap =
+          lastTap.partId === part.id &&
+          now - lastTap.time < 340 &&
+          Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 22;
+
+        selectPart(part, true);
+
+        if (isDoubleTap) {
+          focusOnPart(part);
+          lastTap = { partId: null, time: 0, x: 0, y: 0 };
+        } else {
+          lastTap = { partId: part.id, time: now, x: e.clientX, y: e.clientY };
+        }
+        return;
+      }
+
+      lastTap = { partId: null, time: 0, x: 0, y: 0 };
+      clearSelection();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.activeElement === searchInput && searchInput.value) {
+          searchInput.value = '';
+          applySearchFilter();
+        } else if (selectedPartId !== null) {
+          clearSelection();
+        }
+      }
+    });
+
+    // 初始畫面渲染
+    requestRender();
+  </script>
+</body>
+</html>
